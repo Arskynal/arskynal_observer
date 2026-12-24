@@ -47,3 +47,29 @@
   1. 其他 AI 评审并选择方向。
   2. 用户确认是否采用“归档协议”作为 v0.2 架构。
   3. 方向确认后，再写《v0.2 故事圣经》与《第一轮完整脚本》。
+
+## HANDOFF-TASK-002
+- 完成情况：部分完成（本地仓库与初始提交完成；远端仓库待用户提供或创建）
+- 修改文件：
+  - `.gitignore`（新增）
+  - `docs/AI-工作状态.md`（小范围更新）
+  - `docs/AI-交接记录.md`（追加）
+  - `.git/`（Git 元数据，不在工作树文件列表）
+- 执行的命令：
+  - `git init -b main`
+  - `git config user.name / user.email`（与 `arskynal_sports` 相同）
+  - `git add -A`
+  - `git commit -m "Initial commit: 第零代观察者 v0.1 准备工作包与逻辑基线"`
+  - `git status --short`
+  - `git remote -v`
+  - `node .\sim\run.js`
+- 测试结果：通过，6/6；初始提交 `f1163f4`；分支 `main`；提交时工作树干净；尚未设置 remote。
+- 设计假设：仓库根目录为 `G:\projects\第零代观察者`；分支 `main`；提交身份与 `arskynal_sports` 相同；`.gitignore` 忽略 OS/编辑器/密钥/Node/Python/Godot 生成物；当前无 Git LFS 需求。
+- 已知问题：
+  - 远端仓库尚未创建或设置；本机没有 `gh` CLI，未读取或使用 Git 凭据创建远端。
+  - `G:\projects\arskynal_observer\新建游戏项目` 与 `G:\projects\需求文档` 在当前仓库之外，尚未纳入。
+  - 初始提交之后更新了状态/交接文件，需要随后续提交纳入版本控制。
+- 建议下一步：
+  1. 用户确认 GitHub 仓库名与可见性，并创建空仓库（或提供可创建的方式）。
+  2. 设置 `origin` 并推送 `main`。
+  3. 确认外部 Godot 项目与需求文档是否纳入本仓库或另建仓库。
