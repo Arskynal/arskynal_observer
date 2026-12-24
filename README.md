@@ -26,7 +26,7 @@
 需要 Node.js（本地已有 v24.24.0；v18+ 即可）：
 
 ```powershell
-cd G:\projects\第零代观察者
+cd G:\projects\gen0_observer
 node .\sim\run.js
 ```
 

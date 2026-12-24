@@ -119,3 +119,27 @@
   1. 用户关闭占用进程后重试改名；或批准克隆到 `G:\projects\gen0_observer`。
   2. 更新路径引用并提交推送。
   3. 再决定现有 Godot 项目与需求文档是否纳入仓库。
+
+## HANDOFF-TASK-004-RETRY
+- 完成情况：完成
+- 修改文件：
+  - 仓库目录：`G:\projects\第零代观察者` → `G:\projects\gen0_observer`（目录改名）
+  - `README.md`（运行路径引用）
+  - `docs/05-AI协作规范与通信流程.md`（共享工作区路径）
+  - `docs/AI-工作状态.md`（状态更新）
+  - `docs/AI-交接记录.md`（本记录）
+- 执行的命令：
+  - `Rename-Item -LiteralPath 'G:\projects\第零代观察者' -NewName 'gen0_observer'`（成功）
+  - `git add -A`
+  - `git commit -m 'chore: rename repository path to gen0_observer'`
+  - `git push origin main`
+  - `node .\sim\run.js`
+- 测试结果：改名成功；`sim/run.js` 6/6 通过；Git 工作树干净，本地与远端 `main` 同步。
+- 设计假设：新路径为 `G:\projects\gen0_observer`；`G:\projects\arskynal_observer` 继续保留给现有空 Godot 项目；历史交接记录中的旧路径保留不改写，以反映当时状态。
+- 已知问题：
+  - `G:\projects\arskynal_observer\新建游戏项目` 与 `G:\projects\需求文档` 仍不在本仓库内，待用户确认是否纳入。
+  - `G:\projects\arskynal_observer` 这个目录名已被旧 Godot 项目占用；是否未来改用该名字作为仓库根，待用户决定。
+- 建议下一步：
+  1. 用户决定 Godot 项目与需求文档是否纳入仓库。
+  2. 其他 AI 评审 `docs/07-v0.2开场方案与待选方向.md`。
+  3. 用户确认是否采用“归档协议”作为 v0.2 架构。
