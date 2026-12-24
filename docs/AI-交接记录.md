@@ -73,3 +73,28 @@
   1. 用户确认 GitHub 仓库名与可见性，并创建空仓库（或提供可创建的方式）。
   2. 设置 `origin` 并推送 `main`。
   3. 确认外部 Godot 项目与需求文档是否纳入本仓库或另建仓库。
+
+## HANDOFF-TASK-003
+- 完成情况：阻塞（远端检查与 `origin` 配置完成；推送因 GitHub 认证失败未完成）
+- 修改文件：
+  - `docs/AI-工作状态.md`（小范围更新）
+  - `docs/AI-交接记录.md`（追加）
+  - `.git/config`（添加 `origin`；非工作树文件）
+- 执行的命令：
+  - `git ls-remote --heads --tags https://github.com/Arskynal/arskynal_observer.git`（退出码 0，远端为空）
+  - `git remote add origin https://github.com/Arskynal/arskynal_observer.git`
+  - `git push -u origin main`（退出码 128）
+  - `git credential-manager --version`（2.3.2）
+  - `ssh -T git@github.com`（Permission denied (publickey)）
+  - 检查 `GITHUB_TOKEN` / `GH_TOKEN`（均未设置）
+- 测试结果：远端可访问且为空；推送失败：`Invalid username or token. Password authentication is not supported for Git operations.`；本地逻辑基线仍为 6/6。
+- 设计假设：远端 URL 正确；提交身份为 Arskynal；本地分支 `main`；未读取或打印任何凭据。
+- 已知问题：
+  - Git Credential Manager 中保存的 GitHub 凭据无效或已过期。
+  - 本机 `~/.ssh/id_rsa.pub` 存在，但 GitHub 返回 `Permission denied (publickey)`，尚未添加到账号。
+  - 本机没有 `gh` CLI，也没有 `GITHUB_TOKEN` / `GH_TOKEN` 环境变量。
+  - 本地已有 `f1163f4`、`62cbbcf` 两个提交等待推送。
+- 建议下一步：
+  1. 用户运行 `git credential-manager github login --username Arskynal`（或 `--device`），或把公钥添加到 GitHub。
+  2. 认证完成后重试 `git push -u origin main`。
+  3. 验证远端 `refs/heads/main` 与本地一致。
