@@ -1,0 +1,34 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Secrets / local environment
+.env
+.env.*
+
+# Node.js
+node_modules/
+*.log
+
+# Python (future tools)
+__pycache__/
+*.py[cod]
+
+# Godot 4 generated files
+.godot/
+.import/
+.mono/
+export.cfg
+export_presets.cfg
+*.translation
+mono_crash.*.json
+
+# Local builds / temp
+build/
+dist/
+tmp/
+*.tmp

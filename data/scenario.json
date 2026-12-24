@@ -1,0 +1,125 @@
+{
+  "scenarioId": "gen0-observer-paper-v0.1",
+  "title": "第零代观察者：错误手册（纸面原型 0.1）",
+  "version": "0.1",
+  "loop": {
+    "days": 3,
+    "slotsPerDay": 5
+  },
+  "rooms": [
+    { "id": "archive", "name": "档案室", "start": true },
+    { "id": "control", "name": "控制室" },
+    { "id": "greenhouse", "name": "温室" },
+    { "id": "quarters", "name": "宿舍" },
+    { "id": "vault", "name": "地下库" }
+  ],
+  "memory": {
+    "capacity": 10,
+    "costs": {
+      "conclusion": 2,
+      "actionTrace": 5
+    },
+    "maxActionTraces": 1
+  },
+  "rules": [
+    { "id": "R1", "text": "蓝钥匙可以开启地下库闸门。", "truth": true },
+    { "id": "R2", "text": "警示灯亮起期间，禁止进入控制室。", "truth": false },
+    { "id": "R3", "text": "记忆装置每轮最多可保存 10 单位信息。", "truth": true },
+    { "id": "R4", "text": "关闭温室水阀后，地下库入口会在次日开启。", "truth": false },
+    { "id": "R5", "text": "钟声只在第 2 天响起。", "truth": true }
+  ],
+  "falseRules": ["R2", "R4"],
+  "world": {
+    "redLightDays": [2],
+    "bell": {
+      "day": 2,
+      "afterSlot": 4
+    },
+    "waterValve": {
+      "default": "open",
+      "closedAtDayEndFloods": true
+    },
+    "vault": {
+      "requires": [
+        "keyInserted",
+        "currentObserverHoldsSwitch",
+        "pumpHeld",
+        "bell",
+        "notFlooded"
+      ]
+    }
+  },
+  "replay": {
+    "supportedPlayerActions": ["HOLD_PUMP", "HOLD_SWITCH"],
+    "switchRequiresCurrentObserver": true
+  },
+  "npcs": {
+    "lan": {
+      "name": "岚",
+      "awake": true,
+      "schedule": {
+        "1": "archive",
+        "2": "archive",
+        "3": "quarters"
+      },
+      "save": {
+        "loop": 1,
+        "afterDay": 2,
+        "items": [
+          {
+            "id": "LAN-1",
+            "kind": "conclusion",
+            "cost": 2,
+            "owner": "lan",
+            "rule": "R2",
+            "tag": "refutes",
+            "text": "第2天红灯亮时，控制室主控才有反应。"
+          },
+          {
+            "id": "LAN-2",
+            "kind": "conclusion",
+            "cost": 2,
+            "owner": "lan",
+            "rule": "R4",
+            "tag": "refutes",
+            "text": "水阀关过的那一轮，地下库会积水。"
+          },
+          {
+            "id": "LAN-3",
+            "kind": "conclusion",
+            "cost": 2,
+            "owner": "lan",
+            "rule": "R5",
+            "tag": "supports",
+            "text": "钟声在第2天第4次行动结束时响起。"
+          }
+        ]
+      }
+    },
+    "bailu": {
+      "name": "白露",
+      "awake": false,
+      "room": "greenhouse"
+    }
+  },
+  "playerConclusions": [
+    {
+      "id": "P-R2",
+      "rule": "R2",
+      "tag": "refutes",
+      "cost": 2,
+      "text": "红灯亮时进入控制室没有触发警报；主控开关在此时才有反应。"
+    },
+    {
+      "id": "P-R4",
+      "rule": "R4",
+      "tag": "refutes",
+      "cost": 2,
+      "text": "关闭水阀后，地下库通道在次日积水。"
+    }
+  ],
+  "terminal": {
+    "requiresRefutations": ["R2", "R4"],
+    "needCount": 2
+  }
+}
