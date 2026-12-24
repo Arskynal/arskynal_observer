@@ -98,3 +98,24 @@
   1. 用户运行 `git credential-manager github login --username Arskynal`（或 `--device`），或把公钥添加到 GitHub。
   2. 认证完成后重试 `git push -u origin main`。
   3. 验证远端 `refs/heads/main` 与本地一致。
+
+## HANDOFF-TASK-004
+- 完成情况：部分完成（GitHub 认证确认、推送成功；英文路径改名被进程占用阻塞）
+- 修改文件：
+  - `docs/AI-工作状态.md`（小范围更新）
+  - `docs/AI-交接记录.md`（追加）
+- 执行的命令：
+  - `git push -u origin main`（成功）
+  - `git ls-remote --heads origin`（远端 `main` = `1e9431f`）
+  - `Rename-Item -LiteralPath 'G:\projects\第零代观察者' -NewName 'gen0_observer'`（两次失败：目录被占用）
+  - `openfiles /query` 与进程检查（未定位到明确文件句柄；检测到 Codex 运行时进程）
+- 测试结果：GitHub 认证已恢复；远端与本地 `main` 均为 `1e9431f`；改名失败，未移动或删除任何文件；逻辑基线仍为 6/6。
+- 设计假设：优先使用新路径 `G:\projects\gen0_observer`；`G:\projects\arskynal_observer` 已被现有空 Godot 项目占用，因此暂不使用该名字作为仓库根。
+- 已知问题：
+  - `G:\projects\第零代观察者` 被另一个进程占用，无法重命名/移动；未强行结束任何进程。
+  - 若旧目录持续被占用，可改为克隆到 `G:\projects\gen0_observer`，旧目录稍后删除。
+  - `README.md` 与 `docs/05-AI协作规范与通信流程.md` 仍引用旧路径，需在改名后同步更新。
+- 建议下一步：
+  1. 用户关闭占用进程后重试改名；或批准克隆到 `G:\projects\gen0_observer`。
+  2. 更新路径引用并提交推送。
+  3. 再决定现有 Godot 项目与需求文档是否纳入仓库。
