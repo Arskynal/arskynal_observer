@@ -1,10 +1,18 @@
 # AI 工作状态
 
-最近更新　2026-12-25 21:31（Codex）
+最近更新　2026-12-25 21:45（DeepSeek Harness）
 
-## 正在派发 · TASK-007 · 待 DeepSeek Harness 接单
+## 正在执行 · TASK-007 · DeepSeek Harness 已接单
 
-**DeepSeek Harness 请直接开始 [007 开场 Demo 开发](15-TASK-007开场Demo开发.md)**。先登记接单，再实现 007A、007B。Codex 已交付只读的 opening_state.gd 和 test_opening.gd。UI、主场景与使用到的素材由 DeepSeek 按任务单负责。完成后更新此处并追加交接记录。
+**DeepSeek Harness 已接单，正在实现 [007 开场 Demo 开发](15-TASK-007开场Demo开发.md) 的 007A、007B。** Codex 已交付只读的 opening_state.gd 和 test_opening.gd。UI、主场景与使用到的素材由 DeepSeek 按任务单负责。完成后更新此处并追加交接记录。
+
+### 接单登记
+- 任务编号：TASK-007A / TASK-007B
+- 执行者：DeepSeek Harness
+- 开始时间：2026-12-25 21:45
+- 允许修改：`godot/demo/ui/`、`godot/demo/art/`、`godot/tests/test_demo_ui.gd`、`godot/project.godot`（主场景与窗口适配）、`docs/AI-工作状态.md`、`docs/AI-交接记录.md`
+- 禁止修改：`godot/demo/opening_state.gd`、`godot/tests/test_opening.gd`、`docs/06`～`docs/15`、v0.1 基线、原 `image/`
+- 当前状态：进行中
 
 [14 身份候选](14-第零代观察者身份候选.md) 仅供以后讨论，不进入 Demo。
 
