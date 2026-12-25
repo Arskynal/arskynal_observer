@@ -233,3 +233,21 @@
 - 用户已授权 Demo 开发。见 [15 任务单](15-TASK-007开场Demo开发.md)。下一步直接实现两段 Godot UI，登记接单和结果。TASK-006 不抢先执行。
 - Codex 已实现 godot/demo/opening_state.gd。Godot 4.8 无界面执行 godot/tests/test_opening.gd，首格 × 摸袋时机 × 左右手共 12 路通过。旧版 node sim/run.js 通过 6/6。主场景和可视化尚待接入。
 - 第零代观察者身份候选存于 14，不作为定案。当前试演止于单据对照，不涉及第一轮末是否可移除 T 和 L。
+
+## TASK-007 · DeepSeek Harness · 2026-12-25
+
+- 完成情况：007A、007B 完成；无阻塞。主场景 `res://demo/ui/opening_demo.tscn`，从仓库内 Godot 4.8 按 F5 可完整玩到标题并重玩。`opening_state.gd`、`test_opening.gd` 未修改；状态只通过 `state.act()` 驱动。
+- 新增文件：`godot/demo/ui/opening_demo.gd`、`opening_demo.tscn`；`godot/demo/art/` 下两张背景、四个角色姿势（岚/白露各 side、front）与四个临时手部图示；`godot/tests/test_demo_ui.gd`；对应 `.uid` 与 Godot 4.8 生成的 `.import`。Godot 同时为既有 `opening_state.gd` / `test_opening.gd` 生成 `.uid` 旁车，一并纳入；原脚本内容未改。
+- 修改文件：`godot/project.godot`（主场景、1280×720 视口；保留 `canvas_items`/`expand`）；`docs/AI-工作状态.md`；本记录。
+- 执行的命令与结果：
+  - `& $engine --headless --path godot --import` → 退出码 0。
+  - `& $engine --headless --path godot --script res://tests/test_opening.gd` → `Opening routes checked: 12 failed: false`，退出码 0。
+  - `node sim/run.js` → 6/6，退出码 0。
+  - `& $engine --headless --path godot --script res://tests/test_demo_ui.gd` → 3 个场景、`failures: []`，退出码 0（1280×720 默认与 `--resolution 1920x1080` 各跑一次）。
+  - 主场景 `--headless --quit-after 10`，1280×720 与 1920×1080 均退出码 0。
+  - 带窗口抓屏检查 1280×720 与 1920×1080；1920 抓屏客户区受桌面窗口限制为 1920×1055，缩放和排版正常；临时抓屏脚本与截图已删除。
+- UI 测试覆盖：①署名先开、晚摸袋、选左；②中格先开、提前摸袋、选右；额外覆盖上格先开的停笔抬眼反应、二次开纸条不改首格、首次开纸条后不残留。另核对 Modal 打开时场景按钮禁用、关闭后恢复，焦点落在醒来按钮 / 继续按钮 / 纸条按钮，装置 8 格亮 3 格、采样册 38 次与第 37 行、对照后白露隔墙台词在标题之前出现、重玩后状态清空。
+- 设计假设与省略：角色姿势裁自 `image` 四视角，均为静态切换；没有使用九宫格做眼口差分；没有音效。手部开掌/握拳为按白露自身左右标注的临时图示，画面左右相反。白露的「再来一遍！这回你站我这边看。」放在对照面板底部，继续按钮随后出标题。未做 13 号可选的「把未展开的下格递给岚」、空手实验、回放、存档、完整归档与结局。
+- 临时素材：`archive_bg.png`、`greenhouse_bg.png` 为原图复制；`lan_side/front.png`、`bailu_side/front.png` 为原四视角裁切；`hand_open_*`、`hand_fist_*` 为生成的可辨认临时图示。原 `image/` 与试排图未改。
+- 已知问题：F5 窗口标题栏仍是模板工程名「新建游戏项目」（守 `project.godot` 范围，未改 `config/name`）；游戏内标题正确。其余无阻塞。
+- 建议下一步：用户按 F5 试演 5～7 分钟，重点看纸条三格与双手实验的节奏；若需要，再补眼口差分、手部/茶水动画或音效。

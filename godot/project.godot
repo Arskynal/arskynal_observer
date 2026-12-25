@@ -13,11 +13,14 @@ config_version=5
 config/name="新建游戏项目"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
+run/main_scene="res://demo/ui/opening_demo.tscn"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/size/viewport_width=1280
+window/size/viewport_height=720
 
 [gui]
 

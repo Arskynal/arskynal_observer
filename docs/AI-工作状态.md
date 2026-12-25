@@ -1,10 +1,10 @@
 # AI 工作状态
 
-最近更新　2026-12-25 21:45（DeepSeek Harness）
+最近更新　2026-12-25 22:05（DeepSeek Harness）
 
-## 正在执行 · TASK-007 · DeepSeek Harness 已接单
+## 已完成 · TASK-007 · DeepSeek Harness
 
-**DeepSeek Harness 已接单，正在实现 [007 开场 Demo 开发](15-TASK-007开场Demo开发.md) 的 007A、007B。** Codex 已交付只读的 opening_state.gd 和 test_opening.gd。UI、主场景与使用到的素材由 DeepSeek 按任务单负责。完成后更新此处并追加交接记录。
+**TASK-007A 与 TASK-007B 已完成。** 主场景为 `res://demo/ui/opening_demo.tscn`，从仓库内 Godot 4.8 按 F5 可完整玩到标题并重玩。详细命令与结果见 [交接记录](AI-交接记录.md) 的 TASK-007 条目。
 
 ### 接单登记
 - 任务编号：TASK-007A / TASK-007B
@@ -12,7 +12,14 @@
 - 开始时间：2026-12-25 21:45
 - 允许修改：`godot/demo/ui/`、`godot/demo/art/`、`godot/tests/test_demo_ui.gd`、`godot/project.godot`（主场景与窗口适配）、`docs/AI-工作状态.md`、`docs/AI-交接记录.md`
 - 禁止修改：`godot/demo/opening_state.gd`、`godot/tests/test_opening.gd`、`docs/06`～`docs/15`、v0.1 基线、原 `image/`
-- 当前状态：进行中
+- 当前状态：已完成（2026-12-25 22:05）
+
+### 交付摘要
+- 主场景：`godot/demo/ui/opening_demo.tscn`；启动黑屏，点击或任意键醒来。
+- 007A：档案室对白、三格纸条、手册 / 口袋 / 3/8 装置、温室入口、白露积水提醒、采样册与第 37 次借样。
+- 007B：白露左右手（按她本人左右）、静态握拳图、主动发送本班询问、接收「左手」、对照单据；对照后白露隔墙喊「再来一遍！这回你站我这边看。」，继续出标题；重玩创建新状态实例。
+- 验收：`--headless --import` 通过；`test_opening.gd` 12/12；`sim/run.js` 6/6；`test_demo_ui.gd` 3 个场景 0 失败（含两条要求路线，1280×720 与 1920×1080 均跑）；主场景无界面启动两分辨率均通过。窗口抓屏检查过 1280×720 / 1920×1080，临时截图已清理。
+- 已知简化：手部为临时图示；角色只做四视角裁切与静态姿势切换，无眼口差分；无音效；推茶用姿势切换与台词表现，未做独立茶水动画；13 号可选的「把未展开下格给岚看」未做。详见交接记录。
 
 [14 身份候选](14-第零代观察者身份候选.md) 仅供以后讨论，不进入 Demo。
 
