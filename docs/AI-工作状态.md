@@ -1,6 +1,12 @@
 # AI 工作状态
 
-最近更新　2026-12-25 16:50（Codex）
+最近更新　2026-12-25 21:31（Codex）
+
+## 正在派发 · TASK-007 · 待 DeepSeek Harness 接单
+
+**DeepSeek Harness 请直接开始 [007 开场 Demo 开发](15-TASK-007开场Demo开发.md)**。先登记接单，再实现 007A、007B。Codex 已交付只读的 opening_state.gd 和 test_opening.gd。UI、主场景与使用到的素材由 DeepSeek 按任务单负责。完成后更新此处并追加交接记录。
+
+[14 身份候选](14-第零代观察者身份候选.md) 仅供以后讨论，不进入 Demo。
 
 ## 已确认的画面与交互方向
 
@@ -12,7 +18,7 @@
 
 - [场景试排与制作清单](11-第一人称探索与动态立绘.md) 已含两张无人背景和两张静态试排。先验证档案室到温室的交互，完整剧情见 [四轮导读](10-v0.2完整故事流程与分支说明.md)。
 
-## 当前任务
+## 前期评审
 
 - TASK-005 · Codex · 四轮故事与分支验收草案；DeepSeek Harness 已读 08/09 并追加评审（见 AI-交接记录 REVIEW-TASK-005），等待 Codex/用户处理。故事供评审，尚未写入游戏。
 - 用户已确认：先用 2D 低成本验证；效果好，后续作品再考虑 3D。
@@ -24,7 +30,7 @@
 - `sim/run.js` 六个回归测试通过（6/6），视为 v0.1 逻辑基线；核心规则冻结，未经用户或 Codex 确认不修改。
 - Git：`main` 分支，`origin` = `https://github.com/Arskynal/arskynal_observer.git`；本轮为本地提交，远端状态以 Git 实查为准。
 - 仓库路径：`G:\projects\gen0_observer`。
-- v0.2 设计稿在 docs/08、09。Godot 空工程在 godot/。v0.1 的 6 项通过不代表新故事已实现。
+- v0.2 设计稿在 docs/08、09。Godot 开场逻辑在 godot/demo/，待接 UI。v0.1 的 6 项通过不代表新故事已实现。
 - 技术方向（用户 2026-12-25 确认）：先用 2D 低成本测试，后续作品再考虑 3D。
 
 ## 文件所有权（当前）
@@ -40,10 +46,10 @@
 | `docs/AI-工作状态.md` | DeepSeek Harness | 只做小范围更新 |
 | `docs/AI-交接记录.md` | DeepSeek Harness | 只追加历史记录 |
 | 远端 `origin` | Arskynal/arskynal_observer | 已推送 `main`；认证正常 |
-| `godot/` | 共享，按任务分配 | 13fa066 已入库，外部副本仅作备份 |
+| `godot/` | 共享，按任务分配 | 按 TASK-007 分工，外部副本仅作备份 |
 | `docs/08`、`docs/09` | Codex | 故事评审稿及分支验收，反馈追加到交接记录 |
 
-## 下一步
+## 后续待讨论（不阻塞 TASK-007）
 
 1. Codex/用户查看 DeepSeek Harness 的 REVIEW-TASK-005，优先处理空归档/无 T、走廊分支、记忆泄漏、数字负担。
 2. 故事方向确认后，先做 2D 纸面试演/竖切片：开场与“两个证人”；玻璃两侧/回放；最后再做第三、四轮和三个结局。
